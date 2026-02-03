@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lưu Trữ Dữ Liệu Cá Nhân</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #2980b9; }
+        .display-area { margin-top: 20px; padding: 15px; border-top: 2px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hệ Thống Lưu Trữ Cá Nhân</h2>
+        <div class="input-group">
+            <label>Họ và Tên:</label>
+            <input type="text" id="fullname" placeholder="Nguyễn Văn A">
+        </div>
+        <div class="input-group">
+            <label>Số CCCD/Passport:</label>
+            <input type="text" id="id_card" placeholder="001xxxxxxxxx">
+        </div>
+        <button onclick="saveData()">Lưu Thông Tin</button>
+
+        <div class="display-area" id="result">
+            </div>
+    </div>
+
+    <script>
+        function saveData() {
+            const name = document.getElementById('fullname').value;
+            const id = document.getElementById('id_card').value;
+            if(name && id) {
+                document.getElementById('result').innerHTML = `<strong>Đã lưu:</strong> <br> Tên: ${name} <br> ID: ${id}`;
+                alert('Thông tin đã được ghi nhận cục bộ!');
+            } else {
+                alert('Vui lòng nhập đầy đủ thông tin!');
+            }
+        }
+    </script>
+</body>
+</html>
